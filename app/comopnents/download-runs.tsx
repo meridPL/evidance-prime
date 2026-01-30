@@ -1,0 +1,35 @@
+import { cn } from "../ui/utils";
+
+export const DownloadRuns = ({ disabled }: { disabled: boolean }) => {
+  const handleDownload = () => {
+    const svgElement = document.getElementById("number-runes-svg");
+    if (!svgElement) return;
+
+    const number = svgElement.getAttribute("data-number");
+    const svgString = new XMLSerializer().serializeToString(svgElement);
+    const blob = new Blob([svgString], { type: "image/svg+xml" });
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `number_${number}.svg`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
+  return (
+    <div>
+      <button
+        onClick={handleDownload}
+        disabled={disabled}
+        className={cn("mt-4 p-2 bg-blue-500 text-white rounded", {
+          "opacity-40 cursor-not-allowed": disabled,
+        })}
+      >
+        Pobierz SVG
+      </button>
+    </div>
+  );
+};
