@@ -1,15 +1,21 @@
+import { type RefObject } from "react";
 import { cn } from "../ui/utils";
 
 interface DownloadRunsProps {
+  svgRef: RefObject<SVGSVGElement | null>;
+  number: number;
   disabled: boolean;
 }
 
-export const DownloadRuns = ({ disabled }: DownloadRunsProps) => {
+export const DownloadRuns = ({
+  svgRef,
+  number,
+  disabled,
+}: DownloadRunsProps) => {
   const handleDownload = () => {
-    const svgElement = document.getElementById("number-runes-svg");
+    const svgElement = svgRef.current;
     if (!svgElement) return;
 
-    const number = svgElement.getAttribute("data-number");
     const svgString = new XMLSerializer().serializeToString(svgElement);
     const blob = new Blob([svgString], { type: "image/svg+xml" });
     const url = URL.createObjectURL(blob);
