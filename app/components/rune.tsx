@@ -1,4 +1,8 @@
-export const Rune = ({ number }: { number: number }) => {
+interface RuneProps {
+  number: number;
+}
+
+export const Rune = ({ number }: RuneProps) => {
   const line = (x1: number, y1: number, x2: number, y2: number) =>
     `M${x1} ${y1} L${x2} ${y2}`;
 

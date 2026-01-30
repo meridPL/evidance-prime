@@ -1,6 +1,10 @@
 import { Rune } from "./rune";
 
-export const ImageRune = ({ number }: { number: number }) => {
+interface ImageRuneProps {
+  number: number;
+}
+
+export const ImageRune = ({ number }: ImageRuneProps) => {
   const digits = number.toString().split("").map(Number);
   const len = digits.length;
 
@@ -17,7 +21,7 @@ export const ImageRune = ({ number }: { number: number }) => {
     }
 
     return (
-      <g key={i} transform={`${transform}`}>
+      <g key={`digit-${i}-${d}`} transform={`${transform}`}>
         <Rune number={d} />
       </g>
     );

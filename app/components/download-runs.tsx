@@ -1,6 +1,10 @@
 import { cn } from "../ui/utils";
 
-export const DownloadRuns = ({ disabled }: { disabled: boolean }) => {
+interface DownloadRunsProps {
+  disabled: boolean;
+}
+
+export const DownloadRuns = ({ disabled }: DownloadRunsProps) => {
   const handleDownload = () => {
     const svgElement = document.getElementById("number-runes-svg");
     if (!svgElement) return;
@@ -27,8 +31,9 @@ export const DownloadRuns = ({ disabled }: { disabled: boolean }) => {
         className={cn("mt-4 p-2 bg-blue-500 text-white rounded", {
           "opacity-40 cursor-not-allowed": disabled,
         })}
+        aria-label="Pobierz runy jako plik SVG"
       >
-        Pobierz SVG
+        Download SVG
       </button>
     </div>
   );
